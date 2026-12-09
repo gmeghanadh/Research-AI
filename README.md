@@ -9,6 +9,12 @@ figures/tables, and answers questions with citations down to the paper, page and
 When the collection cannot support an answer it refuses instead of inventing one.
 Everything runs offline by default; API keys only upgrade answer quality and enable vision.
 
+## Screenshots
+
+<img src="docs/screenshot-ask.png" alt="Ask tab: a cited answer about Figure 2 of MCite-RL" width="880">
+
+<img src="docs/screenshot-evidence.png" alt="Source evidence: caption, support score and the extracted figure crop" width="880">
+
 ![Architecture](docs/architecture.png)
 
 ---
