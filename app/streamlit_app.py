@@ -10,6 +10,7 @@ judge can inspect the evidence behind each citation.
 
 from __future__ import annotations
 
+import json
 import sys
 from pathlib import Path
 
@@ -61,6 +62,15 @@ def _answer_view(answer: Answer, key_prefix: str) -> None:
                         st.image(fig.image_path, caption=fig.caption[:220])
 
 
+def _embedder_label(raw: str) -> str:
+    try:
+        data = json.loads(raw)
+        name = str(data.get("name", raw)).split(":")[-1]
+        return f"{name} ({data.get('dim', '?')}-d)"
+    except Exception:
+        return raw
+
+
 iq = get_iq()
 stats = iq.stats()
 
@@ -70,7 +80,7 @@ with st.sidebar:
     st.metric("Papers", stats["papers"])
     st.metric("Chunks", stats["chunks"])
     st.metric("Figures / tables", stats["figures"])
-    st.caption(f"Embedder: `{stats['embedder']}`")
+    st.caption(f"Embedder: `{_embedder_label(stats['embedder'])}`")
     st.caption(f"Answering: **{iq.answering_mode}**"
                + (" (set LLM_API_KEY for generative answers)" if not iq.llm.available else ""))
     if stats["scanned_pages"]:
@@ -102,17 +112,14 @@ with tab_ask:
         "What is the carbon footprint of training these systems?",
     ]
     question = st.text_area("Question", height=90, placeholder=examples[0])
-    cols = st.columns([1, 1, 3])
-    with cols[0]:
+    filter_col, mode_col = st.columns([3, 1])
+    with filter_col:
         paper_filter = st.multiselect("Restrict to papers (optional)", [p.paper_id for p in iq.papers()],
                                       format_func=lambda pid: iq.paper_title(pid)[:48])
-    with cols[1]:
+    with mode_col:
         mode = st.selectbox("Mode", ["auto", "llm", "extractive"], index=0,
                             help="auto uses the LLM when configured, otherwise extractive")
-    with cols[2]:
-        st.write("")
-        st.write("")
-        ask_clicked = st.button("Ask", type="primary")
+    ask_clicked = st.button("Ask", type="primary")
 
     if st.button("Try an example", key="example_btn"):
         question = examples[0]
