@@ -1,0 +1,19 @@
+# ResearchIQ dependencies.
+# Tested on Python 3.15 (Windows) and 3.11+ (Linux/macOS).
+#
+# The core install is intentionally small: PDF parsing + numpy + an HTTP client.
+# Optional extras are listed at the bottom and degrade gracefully when absent.
+
+pymupdf>=1.24,<2          # PDF text, layout, image and vector-region extraction
+numpy>=1.26
+requests>=2.31
+python-dotenv>=1.0
+
+# --- Optional, strongly recommended -------------------------------------------
+# Local static embeddings (no API key, CPU only, ~30 MB model download).
+model2vec>=0.4
+# Web UI.
+streamlit>=1.36
+# Test runner / optional OCR.
+pytest>=8.0
+pytesseract>=0.3.10

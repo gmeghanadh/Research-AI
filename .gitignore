@@ -1,0 +1,38 @@
+# --- secrets / local state -------------------------------------------------
+.env
+*.env
+!.env.example
+data/*
+!data/.gitkeep
+*.db
+*.db-wal
+*.db-shm
+.streamlit/secrets.toml
+
+# --- paper PDFs ------------------------------------------------------------
+# Redistribution is not automatically granted by open access. The catalogue
+# stores source URLs; `scripts/fetch_papers.py` downloads locally on demand.
+data/papers/*.pdf
+
+# --- python ----------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# --- os / editor -----------------------------------------------------------
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# --- logs / scratch --------------------------------------------------------
+*.log
+eval/ingest.log
+eval/run.log
